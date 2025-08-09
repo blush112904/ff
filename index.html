@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cypher — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Cypher <span class="dot"></span></div>
+      <nav class="nav">
+        <a href="#" data-view="admin">Admin</a>
+        <a href="#" data-view="tools">Tools</a>
+        <a href="#" data-view="settings">Settings</a>
+        <a id="loginLink" href="#">Login with Discord</a>
+      </nav>
+      <div class="servers-title">SERVERS</div>
+      <div id="serverList" class="server-list"></div>
+      <a id="inviteLink" class="invite" href="#">Add to Discord</a>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="user">Welcome — <strong>Toxic</strong></div>
+        <div id="serverCount">Servers: 0</div>
+      </header>
+
+      <section id="view-admin" class="view">
+        <h1>Admin — Embed Boxes</h1>
+        <div id="embedGrid" class="embed-grid"></div>
+        <div style="margin-top:12px"><button id="addEmbed">Add Embed</button></div>
+      </section>
+
+      <section id="view-tools" class="view" style="display:none">
+        <h1>Tools</h1>
+        <p class="muted">Command tester and role mapper (demo)</p>
+      </section>
+
+      <section id="view-settings" class="view" style="display:none">
+        <h1>Settings</h1>
+        <div class="card">
+          <label>Prefix</label>
+          <input id="prefix" type="text" value="!"/>
+          <label><input id="automod" type="checkbox" checked/> AutoMod</label>
+          <label>Blacklist (comma separated)</label>
+          <input id="blacklist" type="text" placeholder="spam, scam"/>
+          <div style="margin-top:10px"><button id="saveSettings">Save</button><span id="saved" style="display:none;color:lime;margin-left:8px">Saved</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
